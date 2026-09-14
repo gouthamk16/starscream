@@ -1,0 +1,12 @@
+build/
+install/
+log/
+.pytest_cache/
+__pycache__/
+*.pyc
+vla/.venv/
+vla/outputs/
+*.egg-info/
+.superpowers/
+
+convo.md
