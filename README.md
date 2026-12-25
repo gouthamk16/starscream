@@ -55,7 +55,7 @@ Ctrl+C the launch, then in the PX4 terminal: `commander land`. Ctrl+C PX4 when y
 
 #### Fly the Starscream drone instead of the x500
 
-In terminal 1, run this in place of the `make` command. It uses the PX4 you already built, and doesn't change it. Terminal 2 stays the same.
+Build PX4 once with `make px4_sitl` in `~/PX4-Autopilot`. Then, in terminal 1, run this in place of the `make` command. It leaves your PX4 checkout as it is. Terminal 2 stays the same.
 
 ```sh
 src/starscream_description/scripts/fly.sh
