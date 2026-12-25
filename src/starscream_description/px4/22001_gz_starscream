@@ -1,0 +1,78 @@
+#!/bin/sh
+#
+# @name Gazebo Starscream
+#
+# @type Quadrotor
+#
+
+. ${R}etc/init.d/rc.mc_defaults
+
+PX4_SIMULATOR=${PX4_SIMULATOR:=gz}
+PX4_GZ_WORLD=${PX4_GZ_WORLD:=default}
+PX4_SIM_MODEL=${PX4_SIM_MODEL:=starscream}
+
+param set-default SIM_GZ_EN 1
+
+# Motor positions in metres, x forward and y right, as in models/starscream/model.sdf
+param set-default CA_AIRFRAME 0
+param set-default CA_ROTOR_COUNT 4
+
+param set-default CA_ROTOR0_PX 0.075
+param set-default CA_ROTOR0_PY 0.105
+param set-default CA_ROTOR0_KM 0.015
+
+param set-default CA_ROTOR1_PX -0.075
+param set-default CA_ROTOR1_PY -0.105
+param set-default CA_ROTOR1_KM 0.015
+
+param set-default CA_ROTOR2_PX 0.075
+param set-default CA_ROTOR2_PY -0.105
+param set-default CA_ROTOR2_KM -0.015
+
+param set-default CA_ROTOR3_PX -0.075
+param set-default CA_ROTOR3_PY 0.105
+param set-default CA_ROTOR3_KM -0.015
+
+# Motor speeds in rad/s
+for i in 1 2 3 4
+do
+	param set-default SIM_GZ_EC_FUNC$i 10$i
+	param set-default SIM_GZ_EC_MIN$i 150
+	param set-default SIM_GZ_EC_MAX$i 3191
+done
+
+# Thrust goes with the square of motor speed. Hover takes about an eighth of full thrust.
+param set-default THR_MDL_FAC 1
+param set-default MPC_THR_HOVER 0.125
+param set-default MPC_THR_MIN 0.02
+param set-default MPC_MANTHR_MIN 0.02
+
+# The airframe turns 4 to 10 times harder per unit of command than the x500.
+param set-default MC_ROLLRATE_P 0.03
+param set-default MC_ROLLRATE_I 0.05
+param set-default MC_ROLLRATE_D 0.0005
+param set-default MC_PITCHRATE_P 0.05
+param set-default MC_PITCHRATE_I 0.08
+param set-default MC_PITCHRATE_D 0.0009
+param set-default MC_YAWRATE_P 0.05
+param set-default MC_YAWRATE_I 0.05
+
+param set-default MPC_XY_VEL_MAX 30
+param set-default MPC_XY_VEL_P_ACC 4
+param set-default MPC_XY_VEL_I_ACC 2
+param set-default MPC_TILTMAX_AIR 70
+param set-default MPC_ACC_HOR_MAX 20
+param set-default MPC_ACC_HOR 12
+param set-default MPC_JERK_AUTO 30
+# Leaning past the default 60 degrees is normal here, not a failure.
+param set-default FD_FAIL_P 85
+param set-default FD_FAIL_R 85
+
+# Drag is modelled per axis in Gazebo, not in the estimator.
+param set-default EKF2_BCOEF_X 0
+param set-default EKF2_BCOEF_Y 0
+param set-default EKF2_MCOEF 0
+
+# Fly without a ground station or a battery monitor
+param set-default NAV_DLL_ACT 0
+param set-default CBRK_SUPPLY_CHK 894281

@@ -1,0 +1,406 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<robot name="starscream">
+  <link name="base_link">
+    <inertial>
+      <origin xyz="9.97257e-05 -0.000138292 0.00047275" rpy="0 0 0" />
+      <mass value="0.831238" />
+      <inertia ixx="0.00224411" ixy="-5.75662e-06" ixz="0.000142748" iyy="0.0036038" iyz="-1.42209e-06" izz="0.00492538" />
+    </inertial>
+    <visual name="base_1f2126">
+      <geometry>
+        <mesh filename="package://starscream_description/models/starscream/meshes/base_1f2126.stl" />
+      </geometry>
+      <material name="#1f2126">
+        <color rgba="0.121569 0.129412 0.14902 1" />
+      </material>
+    </visual>
+    <visual name="base_1f3b2d">
+      <geometry>
+        <mesh filename="package://starscream_description/models/starscream/meshes/base_1f3b2d.stl" />
+      </geometry>
+      <material name="#1f3b2d">
+        <color rgba="0.121569 0.231373 0.176471 1" />
+      </material>
+    </visual>
+    <visual name="base_20304a">
+      <geometry>
+        <mesh filename="package://starscream_description/models/starscream/meshes/base_20304a.stl" />
+      </geometry>
+      <material name="#20304a">
+        <color rgba="0.12549 0.188235 0.290196 1" />
+      </material>
+    </visual>
+    <visual name="base_22252b">
+      <geometry>
+        <mesh filename="package://starscream_description/models/starscream/meshes/base_22252b.stl" />
+      </geometry>
+      <material name="#22252b">
+        <color rgba="0.133333 0.145098 0.168627 1" />
+      </material>
+    </visual>
+    <visual name="base_2b2d31">
+      <geometry>
+        <mesh filename="package://starscream_description/models/starscream/meshes/base_2b2d31.stl" />
+      </geometry>
+      <material name="#2b2d31">
+        <color rgba="0.168627 0.176471 0.192157 1" />
+      </material>
+    </visual>
+    <visual name="base_2f5fa8">
+      <geometry>
+        <mesh filename="package://starscream_description/models/starscream/meshes/base_2f5fa8.stl" />
+      </geometry>
+      <material name="#2f5fa8">
+        <color rgba="0.184314 0.372549 0.658824 1" />
+      </material>
+    </visual>
+    <visual name="base_c8372d">
+      <geometry>
+        <mesh filename="package://starscream_description/models/starscream/meshes/base_c8372d.stl" />
+      </geometry>
+      <material name="#c8372d">
+        <color rgba="0.784314 0.215686 0.176471 1" />
+      </material>
+    </visual>
+    <visual name="base_e9e6df">
+      <geometry>
+        <mesh filename="package://starscream_description/models/starscream/meshes/base_e9e6df.stl" />
+      </geometry>
+      <material name="#e9e6df">
+        <color rgba="0.913725 0.901961 0.87451 1" />
+      </material>
+    </visual>
+    <collision name="fuselage">
+      <origin xyz="-0.022 0 -0.0046" rpy="0 0 0" />
+      <geometry>
+        <box size="0.164 0.0606 0.0318" />
+      </geometry>
+    </collision>
+    <collision name="nose">
+      <origin xyz="0.1025 0 -0.0058" rpy="0 0 0" />
+      <geometry>
+        <box size="0.095 0.108 0.0298" />
+      </geometry>
+    </collision>
+    <collision name="battery">
+      <origin xyz="0.00875 0 0.0313" rpy="0 0 0" />
+      <geometry>
+        <box size="0.1005 0.038 0.038" />
+      </geometry>
+    </collision>
+    <collision name="tail">
+      <origin xyz="-0.09 0 0.0308" rpy="0 0 0" />
+      <geometry>
+        <box size="0.036 0.0356112 0.039" />
+      </geometry>
+    </collision>
+    <collision name="foot_0">
+      <origin xyz="0.075008 -0.105 -0.0387" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0048" length="0.025" />
+      </geometry>
+    </collision>
+    <collision name="foot_1">
+      <origin xyz="-0.074992 0.105 -0.0387" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0048" length="0.025" />
+      </geometry>
+    </collision>
+    <collision name="foot_2">
+      <origin xyz="0.075008 0.105 -0.0387" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0048" length="0.025" />
+      </geometry>
+    </collision>
+    <collision name="foot_3">
+      <origin xyz="-0.074992 -0.105 -0.0387" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0048" length="0.025" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="rotor_0">
+    <inertial>
+      <origin xyz="-1.16797e-08 2.74297e-08 -0.00281785" rpy="0 0 0" />
+      <mass value="0.0194127" />
+      <inertia ixx="3.58427e-06" ixy="1.2556e-12" ixz="2.10291e-12" iyy="3.58428e-06" iyz="-4.59201e-12" izz="5.45699e-06" />
+    </inertial>
+    <visual name="rotor_ccw_30333a">
+      <geometry>
+        <mesh filename="package://starscream_description/models/starscream/meshes/rotor_ccw_30333a.stl" />
+      </geometry>
+      <material name="#30333a">
+        <color rgba="0.188235 0.2 0.227451 1" />
+      </material>
+    </visual>
+    <visual name="rotor_ccw_c8372d">
+      <geometry>
+        <mesh filename="package://starscream_description/models/starscream/meshes/rotor_ccw_c8372d.stl" />
+      </geometry>
+      <material name="#c8372d">
+        <color rgba="0.784314 0.215686 0.176471 1" />
+      </material>
+    </visual>
+    <visual name="rotor_ccw_e9e4da">
+      <geometry>
+        <mesh filename="package://starscream_description/models/starscream/meshes/rotor_ccw_e9e4da.stl" />
+      </geometry>
+      <material name="#e9e4da">
+        <color rgba="0.913725 0.894118 0.854902 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="rotor_0_joint" type="continuous">
+    <origin xyz="0.075 -0.105 -0.0027" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="rotor_0" />
+    <axis xyz="0 0 1" />
+    <limit effort="0.2291" velocity="3191.0" />
+  </joint>
+  <link name="rotor_1">
+    <inertial>
+      <origin xyz="1.16797e-08 -2.74297e-08 -0.00281785" rpy="0 0 0" />
+      <mass value="0.0194127" />
+      <inertia ixx="3.58427e-06" ixy="1.2556e-12" ixz="-2.10291e-12" iyy="3.58428e-06" iyz="4.59201e-12" izz="5.45699e-06" />
+    </inertial>
+    <visual name="rotor_ccw_30333a">
+      <geometry>
+        <mesh filename="package://starscream_description/models/starscream/meshes/rotor_ccw_30333a.stl" />
+      </geometry>
+      <material name="#30333a">
+        <color rgba="0.188235 0.2 0.227451 1" />
+      </material>
+    </visual>
+    <visual name="rotor_ccw_c8372d">
+      <geometry>
+        <mesh filename="package://starscream_description/models/starscream/meshes/rotor_ccw_c8372d.stl" />
+      </geometry>
+      <material name="#c8372d">
+        <color rgba="0.784314 0.215686 0.176471 1" />
+      </material>
+    </visual>
+    <visual name="rotor_ccw_e9e4da">
+      <geometry>
+        <mesh filename="package://starscream_description/models/starscream/meshes/rotor_ccw_e9e4da.stl" />
+      </geometry>
+      <material name="#e9e4da">
+        <color rgba="0.913725 0.894118 0.854902 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="rotor_1_joint" type="continuous">
+    <origin xyz="-0.075 0.105 -0.0027" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="rotor_1" />
+    <axis xyz="0 0 1" />
+    <limit effort="0.2291" velocity="3191.0" />
+  </joint>
+  <link name="rotor_2">
+    <inertial>
+      <origin xyz="-1.88376e-08 -2.84153e-08 -0.00281749" rpy="0 0 0" />
+      <mass value="0.0194127" />
+      <inertia ixx="3.58584e-06" ixy="9.54442e-14" ixz="3.10273e-12" iyy="3.58584e-06" iyz="4.92238e-12" izz="5.45989e-06" />
+    </inertial>
+    <visual name="rotor_cw_30333a">
+      <geometry>
+        <mesh filename="package://starscream_description/models/starscream/meshes/rotor_cw_30333a.stl" />
+      </geometry>
+      <material name="#30333a">
+        <color rgba="0.188235 0.2 0.227451 1" />
+      </material>
+    </visual>
+    <visual name="rotor_cw_c8372d">
+      <geometry>
+        <mesh filename="package://starscream_description/models/starscream/meshes/rotor_cw_c8372d.stl" />
+      </geometry>
+      <material name="#c8372d">
+        <color rgba="0.784314 0.215686 0.176471 1" />
+      </material>
+    </visual>
+    <visual name="rotor_cw_e9e4da">
+      <geometry>
+        <mesh filename="package://starscream_description/models/starscream/meshes/rotor_cw_e9e4da.stl" />
+      </geometry>
+      <material name="#e9e4da">
+        <color rgba="0.913725 0.894118 0.854902 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="rotor_2_joint" type="continuous">
+    <origin xyz="0.075 0.105 -0.0027" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="rotor_2" />
+    <axis xyz="0 0 1" />
+    <limit effort="0.2291" velocity="3191.0" />
+  </joint>
+  <link name="rotor_3">
+    <inertial>
+      <origin xyz="1.88376e-08 2.84153e-08 -0.00281749" rpy="0 0 0" />
+      <mass value="0.0194127" />
+      <inertia ixx="3.58584e-06" ixy="9.54442e-14" ixz="-3.10273e-12" iyy="3.58584e-06" iyz="-4.92238e-12" izz="5.45989e-06" />
+    </inertial>
+    <visual name="rotor_cw_30333a">
+      <geometry>
+        <mesh filename="package://starscream_description/models/starscream/meshes/rotor_cw_30333a.stl" />
+      </geometry>
+      <material name="#30333a">
+        <color rgba="0.188235 0.2 0.227451 1" />
+      </material>
+    </visual>
+    <visual name="rotor_cw_c8372d">
+      <geometry>
+        <mesh filename="package://starscream_description/models/starscream/meshes/rotor_cw_c8372d.stl" />
+      </geometry>
+      <material name="#c8372d">
+        <color rgba="0.784314 0.215686 0.176471 1" />
+      </material>
+    </visual>
+    <visual name="rotor_cw_e9e4da">
+      <geometry>
+        <mesh filename="package://starscream_description/models/starscream/meshes/rotor_cw_e9e4da.stl" />
+      </geometry>
+      <material name="#e9e4da">
+        <color rgba="0.913725 0.894118 0.854902 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="rotor_3_joint" type="continuous">
+    <origin xyz="-0.075 -0.105 -0.0027" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="rotor_3" />
+    <axis xyz="0 0 1" />
+    <limit effort="0.2291" velocity="3191.0" />
+  </joint>
+  <link name="imu_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1e-06" />
+      <inertia ixx="1e-09" ixy="0" ixz="0" iyy="1e-09" iyz="0" izz="1e-09" />
+    </inertial>
+  </link>
+  <joint name="imu_link_joint" type="fixed">
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="imu_link" />
+  </joint>
+  <link name="gps_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1e-06" />
+      <inertia ixx="1e-09" ixy="0" ixz="0" iyy="1e-09" iyz="0" izz="1e-09" />
+    </inertial>
+  </link>
+  <joint name="gps_link_joint" type="fixed">
+    <origin xyz="-0.09 0 0.0393" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="gps_link" />
+  </joint>
+  <link name="flow_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1e-06" />
+      <inertia ixx="1e-09" ixy="0" ixz="0" iyy="1e-09" iyz="0" izz="1e-09" />
+    </inertial>
+  </link>
+  <joint name="flow_link_joint" type="fixed">
+    <origin xyz="0.056 0 -0.0402" rpy="0 1.5708 0" />
+    <parent link="base_link" />
+    <child link="flow_link" />
+  </joint>
+  <link name="stereo_left_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1e-06" />
+      <inertia ixx="1e-09" ixy="0" ixz="0" iyy="1e-09" iyz="0" izz="1e-09" />
+    </inertial>
+  </link>
+  <joint name="stereo_left_link_joint" type="fixed">
+    <origin xyz="0.14269 0.04 -0.00265846" rpy="0 -0.436332 0" />
+    <parent link="base_link" />
+    <child link="stereo_left_link" />
+  </joint>
+  <link name="stereo_left_optical_frame">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1e-06" />
+      <inertia ixx="1e-09" ixy="0" ixz="0" iyy="1e-09" iyz="0" izz="1e-09" />
+    </inertial>
+  </link>
+  <joint name="stereo_left_optical_frame_joint" type="fixed">
+    <origin xyz="0 0 0" rpy="-1.5708 0 -1.5708" />
+    <parent link="stereo_left_link" />
+    <child link="stereo_left_optical_frame" />
+  </joint>
+  <link name="stereo_right_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1e-06" />
+      <inertia ixx="1e-09" ixy="0" ixz="0" iyy="1e-09" iyz="0" izz="1e-09" />
+    </inertial>
+  </link>
+  <joint name="stereo_right_link_joint" type="fixed">
+    <origin xyz="0.14269 -0.04 -0.00265846" rpy="0 -0.436332 0" />
+    <parent link="base_link" />
+    <child link="stereo_right_link" />
+  </joint>
+  <link name="stereo_right_optical_frame">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1e-06" />
+      <inertia ixx="1e-09" ixy="0" ixz="0" iyy="1e-09" iyz="0" izz="1e-09" />
+    </inertial>
+  </link>
+  <joint name="stereo_right_optical_frame_joint" type="fixed">
+    <origin xyz="0 0 0" rpy="-1.5708 0 -1.5708" />
+    <parent link="stereo_right_link" />
+    <child link="stereo_right_optical_frame" />
+  </joint>
+  <link name="depth_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1e-06" />
+      <inertia ixx="1e-09" ixy="0" ixz="0" iyy="1e-09" iyz="0" izz="1e-09" />
+    </inertial>
+  </link>
+  <joint name="depth_link_joint" type="fixed">
+    <origin xyz="0.14269 0.04 -0.00265846" rpy="0 -0.436332 0" />
+    <parent link="base_link" />
+    <child link="depth_link" />
+  </joint>
+  <link name="depth_optical_frame">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1e-06" />
+      <inertia ixx="1e-09" ixy="0" ixz="0" iyy="1e-09" iyz="0" izz="1e-09" />
+    </inertial>
+  </link>
+  <joint name="depth_optical_frame_joint" type="fixed">
+    <origin xyz="0 0 0" rpy="-1.5708 0 -1.5708" />
+    <parent link="depth_link" />
+    <child link="depth_optical_frame" />
+  </joint>
+  <link name="tracking_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1e-06" />
+      <inertia ixx="1e-09" ixy="0" ixz="0" iyy="1e-09" iyz="0" izz="1e-09" />
+    </inertial>
+  </link>
+  <joint name="tracking_link_joint" type="fixed">
+    <origin xyz="0.14269 0 -0.00265846" rpy="0 -0.436332 0" />
+    <parent link="base_link" />
+    <child link="tracking_link" />
+  </joint>
+  <link name="tracking_optical_frame">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1e-06" />
+      <inertia ixx="1e-09" ixy="0" ixz="0" iyy="1e-09" iyz="0" izz="1e-09" />
+    </inertial>
+  </link>
+  <joint name="tracking_optical_frame_joint" type="fixed">
+    <origin xyz="0 0 0" rpy="-1.5708 0 -1.5708" />
+    <parent link="tracking_link" />
+    <child link="tracking_optical_frame" />
+  </joint>
+</robot>

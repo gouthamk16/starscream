@@ -53,6 +53,16 @@ You want `session established` from the agent, then `PX4 telemetry received`, th
 
 Ctrl+C the launch, then in the PX4 terminal: `commander land`. Ctrl+C PX4 when you're done.
 
+#### Fly the Starscream drone instead of the x500
+
+In terminal 1, run this in place of the `make` command. It uses the PX4 you already built, and doesn't change it. Terminal 2 stays the same.
+
+```sh
+src/starscream_description/scripts/fly.sh
+```
+
+`python3 src/starscream_description/scripts/flight_check.py --speed 28` flies it by itself and prints how it did. It needs `pymavlink`. The design is in [`docs/superpowers/specs/2026-12-25-starscream-drone-design.md`](docs/superpowers/specs/2026-12-25-starscream-drone-design.md).
+
 Without the dummy node, you can still take off from `pxh>`:
 
 ```
