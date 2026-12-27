@@ -1,4 +1,4 @@
-import { unzip, type Unzipped } from "fflate";
+import { unzipSync } from "fflate";
 import { FileSet } from "./fileset";
 
 const SKIP = /(^|\/)(\.git|\.svn|node_modules|__MACOSX)\/|(^|\/)\.[^/]+$/;
@@ -42,16 +42,21 @@ async function readAll(reader: FileSystemDirectoryReader): Promise<FileSystemEnt
 async function expand(entries: [string, Blob][]): Promise<FileSet> {
   const out: [string, Blob][] = [];
   for (const [path, blob] of entries) {
-    if (/\.zip$/i.test(path)) out.push(...await openZip(path, blob));
+    if (/\.zip$/i.test(path)) out.push(...openZip(path, new Uint8Array(await blob.arrayBuffer())));
     else if (!SKIP.test(path)) out.push([path, blob]);
   }
   if (!out.length) throw new IntakeError("There were no files in that.");
   return new FileSet(out);
 }
 
-async function openZip(path: string, blob: Blob): Promise<[string, Blob][]> {
-  const bytes = new Uint8Array(await blob.arrayBuffer());
-  const content = await new Promise<Unzipped>((ok, fail) => unzip(bytes, { filter: f => !f.name.endsWith("/") && !SKIP.test(f.name) }, (error, data) => (error ? fail(error) : ok(data))))
-    .catch(() => { throw new IntakeError(`${path} could not be unzipped. It may be damaged or password protected.`); });
-  return Object.entries(content).map(([name, data]) => [name, new Blob([data as Uint8Array<ArrayBuffer>])]);
+export function fromZip(name: string, bytes: Uint8Array): FileSet { return new FileSet(openZip(name, bytes)); }
+
+/** Unpacked on the page itself: the library's own workers are blocked on some hosts. */
+function openZip(path: string, bytes: Uint8Array): [string, Blob][] {
+  try {
+    const content = unzipSync(bytes, { filter: f => !f.name.endsWith("/") && !SKIP.test(f.name) });
+    return Object.entries(content).map(([name, data]) => [name, new Blob([data as Uint8Array<ArrayBuffer>])]);
+  } catch (error) {
+    throw new IntakeError(`${path} could not be unzipped. It may be damaged or password protected.`, { cause: error });
+  }
 }

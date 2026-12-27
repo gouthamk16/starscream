@@ -70,7 +70,7 @@
 .actions { display: flex; flex-wrap: wrap; gap: 6px; }
 .inspector .actions button { flex: 1; padding: 0 10px; }
 
-.sheet { position: static; margin: 0; overflow-y: auto; width: min(720px, calc(100vw - 24px)); max-height: calc(100vh - 32px); padding: 0; color: inherit; background: var(--panel); border: 0; border-radius: 16px; box-shadow: var(--shade); }
+.sheet { scrollbar-width: thin; scrollbar-color: var(--track) transparent; position: static; margin: 0; overflow-y: auto; width: min(720px, calc(100vw - 24px)); max-height: calc(100vh - 32px); padding: 0; color: inherit; background: var(--panel); border: 0; border-radius: 16px; box-shadow: var(--shade); }
 .veil { position: absolute; inset: 0; z-index: 4; display: grid; place-items: center; background: rgb(0 0 0 / .38); }
 .inner { display: grid; gap: 14px; padding: 18px 22px 22px; }
 .inner .head h2 { font-size: 22px; }

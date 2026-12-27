@@ -1,6 +1,7 @@
 import loaderUrl from "@mediapipe/tasks-vision/vision_wasm_module_internal.js?url";
 import programUrl from "@mediapipe/tasks-vision/vision_wasm_module_internal.wasm?url";
-import { bundle, fromBase64 } from "./bundle";
+import { fromBase64 } from "../../files/base64";
+import { bundle } from "./bundle";
 import { Detector, type DetectorFiles, type RawHand } from "./detector";
 import landmarksUrl from "./network/hand_landmarks_detector.tflite.txt?url";
 import palmUrl from "./network/hand_detector.tflite.txt?url";

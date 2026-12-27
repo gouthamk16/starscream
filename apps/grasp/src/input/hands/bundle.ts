@@ -10,12 +10,6 @@ function crc32(data: Uint8Array): number {
   return (c ^ 0xffffffff) >>> 0;
 }
 
-export function fromBase64(text: string): Uint8Array {
-  const raw = atob(text.replace(/\s/g, "")), out = new Uint8Array(raw.length);
-  for (let i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
-  return out;
-}
-
 type Field = [at: number, width: 2 | 4, value: number];
 function header(signature: number, size: number, fields: Field[]): Uint8Array {
   const bytes = new Uint8Array(size), view = new DataView(bytes.buffer);

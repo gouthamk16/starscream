@@ -46,6 +46,7 @@ Drop the robot's whole folder or a zip, so that its meshes come along. STEP and 
 `npm test` runs the tests and `npm run build` makes a static site in `dist/`. The design and the research behind it are in [the spec](../../docs/superpowers/specs/2026-12-27-grasp-design.md).
 
 ```
+samples       three models to start with, packed by tools/sample-packs.ts
 src/files     what the user opened, looked up the way robot formats refer to it
 src/formats   every format becomes one RobotModel
 src/scene     drawing with three.js. viewer.ts is the only door in

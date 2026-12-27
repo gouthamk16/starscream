@@ -25,7 +25,7 @@
     "xacro-parser": "0.3.11"
   },
   "devDependencies": {
-    "@preact/preset-vite": "2.10.6",
+    "@types/node": "^22.20.8",
     "@types/three": "0.187.0",
     "jsdom": "31.3.0",
     "typescript": "7.1.2",
