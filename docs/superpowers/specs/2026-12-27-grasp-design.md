@@ -1,7 +1,7 @@
 # Grasp: a hands-first viewer for robot models
 
 Date: 2026-12-27
-Status: building. Goutham asked for research first, then the build, in one go. Lives in `apps/grasp/`, self-contained, so it can move to its own repo later.
+Status: first version built. Goutham asked for research first, then the build, in one go. Lives in `apps/grasp/`, self-contained, so it can move to its own repo later.
 
 ## Goal
 
@@ -23,7 +23,7 @@ Done means:
 | Prefer standard gestures, avoid custom ones, never require a specific hand, show feedback that predicts the result, and always offer another way. Tap selects, pinch-drag moves, two hands pinched zoom. | [Apple gesture guidelines](https://developer.apple.com/design/human-interface-guidelines/gestures) | Same vocabulary, either hand. The cursor ring closes as the fingers do. |
 | Raised, stretched arms tire quickly. A bent arm between waist and shoulder costs least, and relative input lets people start from rest. | [Consumed Endurance](https://www.lri.fr/~anab/teaching/evaluation/papers/consumed-endurance.pdf) | All dragging is relative. The pointer covers the screen from a small area, so the elbow can stay on the desk. |
 | Hands in view trigger things by accident. A 250 ms filter plus a stricter threshold cut false postures from 4.3% to 0.68%. Small targets fail: 18% errors at 40 mm against 6% at 160 mm. | [Gunslinger](https://www.lri.fr/~anab/teaching/evaluation/papers/gunslinger.pdf) | An open or closed hand never changes anything. Only a pinch does. Exploding by hand needs a deliberate, visible hold. Dock controls grow in hands mode and attract the pointer. |
-| Pinching moves the pointer. This causes 30% of errors on moving selections and 82% on still ones. A fixed look-back in time can make it worse. | [Heisenberg effect, CHI 2020](https://www.uni-ulm.de/fileadmin/website_uni_ulm/iui.inst.100/institut/mitarbeiterbereiche/wolf/HeisenbergCHI20.pdf) | Aim with the point between thumb and index, which barely moves when they close, and slow the pointer as they close. |
+| Pinching moves the pointer. This causes 30% of errors on moving selections and 82% on still ones. A fixed look-back in time can make it worse. | [Heisenberg effect, CHI 2020](https://www.uni-ulm.de/fileadmin/website_uni_ulm/iui.inst.100/institut/mitarbeiterbereiche/wolf/HeisenbergCHI20.pdf) | The knuckles do two thirds of the aiming, because they barely move in a pinch. The pointer slows as the fingers close, and rides on the knuckles once they meet. |
 | Jitter shows at low speed and lag at high speed. Filter hard when slow and lightly when fast. | [1€ filter](https://gery.casiez.net/1euro/) | 1€ filter on every landmark, tuned in that order. |
 | A comparable webcam system ran detection at about 46 ms a frame and recommended a single sensitivity control. | [Touchless image access](https://arxiv.org/pdf/2604.24235) | Detection runs in a worker and always takes the newest frame. One sensitivity slider. |
 | Browser viewers such as Mechaverse and urdf-loaders cover formats. People ask for ready samples and multi-file folders. | [Mechaverse](https://awesome.ecosyste.ms/projects/github.com%2Fjurmy24%2Fmechaverse), [ROS forum](https://discourse.openrobotics.org/t/web-urdf-viewer-by-frontend-developer-seeking-robotics-feedback/52743) | Drop a whole folder or zip. Three samples open with one click. |
@@ -37,7 +37,7 @@ Done means:
 | Quick pinch twice on a part | Frames it. On empty space, frames everything |
 | Pinch and drag | The dock's tool: turn, move, or pose a joint |
 | Pinch with both hands, then pull or push | Zooms, and moves with the hands |
-| Hold two flat palms up, then pull apart | Explodes. A ring fills first |
+| Hold two flat palms up for 0.65 s, then pull apart | Explodes. A ring fills first |
 | Fist, or hands down | Nothing. Use it to reposition |
 
 Changed from the first experiment: fist-drag is gone, because a fist brings the thumb to the index finger and was the pose most easily confused with a pinch. It is now the rest pose.
@@ -52,7 +52,8 @@ mouse, keyboard, hands -> Viewer methods  hands reuse the same calls as the mous
 ```
 
 - **One internal model.** URDF, SDF and MJCF all parse to `RobotModel` (links, joints, issues, poses). A joint holds the child's rest transform plus an axis and an anchor point in the child's frame, which covers all three formats.
-- **Hands are pure logic.** `gestures.ts` takes landmarks and a time, and returns events. It has no camera and no DOM, so it is tested with synthetic and recorded hands.
+- **Hands are pure logic.** `gestures.ts` takes landmarks and a time, and returns events. It has no camera and no DOM, so it is tested with simulated hands.
+- **The app opens on a model**, the last one used or a sample, never on an empty screen.
 - **MediaPipe is pinned to 0.10.35.** Versions from 1.x send usage metrics to Google. Video never leaves the computer.
 
 Stack: TypeScript, Vite, three.js, Preact with signals. Preact because the panels are driven by state, and it adds about 10 KB.
@@ -60,3 +61,10 @@ Stack: TypeScript, Vite, three.js, Preact with signals. Preact because the panel
 ## Out of scope
 
 Physics, editing or saving robot files, running ROS, STEP files, phones as a main target.
+
+## How it was checked
+
+- Unit tests cover the parsers, the camera and the gestures.
+- About 50 public robots (URDF, xacro, SDF, MuJoCo) were parsed, and eight of them opened in Chromium.
+- Pointing, clicking, turning, zooming and exploding were run end to end in Chromium, with photos of a real hand animated on a simulated camera.
+- Not yet checked: a live person in front of a live camera, and speed on a laptop with a graphics chip.

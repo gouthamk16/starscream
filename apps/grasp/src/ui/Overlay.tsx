@@ -8,13 +8,18 @@ const RING = 2 * Math.PI * 20;
 
 export function Overlay() {
   const points = state.measured.value;
+  const pointed = state.tool.value === "measure" || state.hovered.value === state.selected.value ? null : state.hovered.value;
   return (
-    <div class="overlay" aria-hidden="true">
+    <div aria-hidden="true">
+    <div class="overlay labels">
       <svg id="ruler" hidden={!points.length}><line /><circle r="5" /><circle r="5" hidden={points.length < 2} /></svg>
       <div id="ruler-label" class="tag" hidden={points.length < 2}>{points.length === 2 && length(points[0]!.distanceTo(points[1]!), state.model.value!.unit)}</div>
-      <div id="part-label" class="tag" hidden={!state.hovered.value || state.hovered.value === state.selected.value}>{state.hovered.value}</div>
+      <div id="part-label" class="tag" hidden={!pointed}>{pointed}</div>
+    </div>
+    <div class="overlay">
       {[0, 1].map(i => <div key={i} class="cursor" id={`cursor-${i}`} hidden><i /></div>)}
       <div id="hold" hidden><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" /><circle cx="24" cy="24" r="20" class="fill" stroke-dasharray={RING} /></svg><span>Hold to explode</span></div>
+    </div>
     </div>
   );
 }

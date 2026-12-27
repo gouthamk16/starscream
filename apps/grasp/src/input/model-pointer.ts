@@ -3,7 +3,7 @@ import * as state from "../app/state";
 import type { Hit } from "../scene/picker";
 
 const TURN = Math.PI * 1.15;     // radians for a drag across one screen height
-const DOUBLE = 420;              // ms between two clicks on the same thing
+const DOUBLE = 500;              // ms between two clicks on the same thing
 
 /** What a pointer does to the model. The mouse and the hands both use this, so they always agree. */
 export class ModelPointer {

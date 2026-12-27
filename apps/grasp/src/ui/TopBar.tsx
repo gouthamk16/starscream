@@ -24,7 +24,7 @@ export function TopBar() {
         {issues > 0 && <PanelButton name="checks" icon="checks" label="Checks" count={issues} />}
       </div>
       <div class="group" data-surface>
-        {model && <button class="quiet" type="button" title="Save a picture" aria-label="Save a picture" onClick={() => void savePicture(viewer, model.name).catch(() => say("The picture could not be saved.", true))}><Icon name="camera" /></button>}
+        {model && <button class="quiet picture-button" type="button" title="Save a picture" aria-label="Save a picture" onClick={() => void savePicture(viewer, model.name).catch(() => say("The picture could not be saved.", true))}><Icon name="camera" /></button>}
         {model && <button class="quiet" type="button" title="Hide everything but the model (\)" aria-label="Hide everything but the model" onClick={() => { state.bare.value = true; }}><Icon name="bare" /></button>}
         <HandsButton />
       </div>

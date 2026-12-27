@@ -19,7 +19,7 @@ export function connect(canvas: HTMLCanvasElement): void {
   effect(() => viewer.select(state.selected.value));
   effect(() => viewer.setCut(state.cut.value));
   effect(() => viewer.setMarks(state.marks.value));
-  effect(() => viewer.explode(state.exploded.value));
+  effect(() => { viewer.explode(state.exploded.value); state.measured.value = []; });
   effect(() => viewer.setVisibility(new Set(state.hidden.value), isolatedLinks(state.isolated.value)));
   void lastOpened().then(last => { state.recent.value = last?.recent ?? null; });
 }

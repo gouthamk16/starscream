@@ -3,9 +3,10 @@ import { useSignal } from "@preact/signals";
 import { connect, openFiles, openFirst, viewer } from "../app/actions";
 import * as state from "../app/state";
 import { fromDrop } from "../files/intake";
+import { handControl } from "../input/hands/control";
 import { attachKeyboard } from "../input/keyboard";
 import { attachMouse } from "../input/mouse";
-import { CameraCard, drawTracked } from "./CameraCard";
+import { CameraCard, drawTracked, video } from "./CameraCard";
 import { Dock } from "./Dock";
 import { Icon } from "./icons";
 import { Inspector } from "./Inspector";
@@ -17,11 +18,12 @@ import { followTheme } from "./theme";
 import { TopBar } from "./TopBar";
 
 const ROOMY = 900;   // px: narrower windows lay panels over the model instead of beside it
+const PHONE = 700;   // px: panels take the lower half
 
 export function App() {
   const canvas = useRef<HTMLCanvasElement>(null);
   useEffect(() => start(canvas.current!), []);
-  useEffect(() => { resize(); }, [state.panel.value, state.bare.value, state.handsOn.value, state.phase.value.kind]);
+  useEffect(() => { resize(); }, [state.panel.value, state.selected.value, state.bare.value, state.handsOn.value, state.phase.value.kind]);
   const { value: phase } = state.phase, ready = phase.kind === "ready";
   return (
     <div class={`app ${state.touching.value ? "touching" : ""}`} data-tool={state.tool.value} data-bare={state.bare.value} data-hands={state.handsOn.value}>
@@ -38,10 +40,11 @@ export function App() {
 }
 
 function resize(): void {
-  const roomy = innerWidth >= ROOMY && !state.bare.value;
+  const bare = state.bare.value, roomy = innerWidth >= ROOMY && !bare;
+  const half = innerWidth <= PHONE && !bare && (state.panel.value || state.selected.value);
   viewer.resize(innerWidth, innerHeight, devicePixelRatio || 1, {
     left: roomy && state.panel.value ? 316 : 0, right: 0,
-    top: state.bare.value ? 0 : 60, bottom: state.bare.value ? 0 : state.handsOn.value ? 96 : 76,
+    top: bare ? 0 : 60, bottom: half ? innerHeight * 0.5 : bare ? 0 : state.handsOn.value ? 96 : 76,
   });
 }
 
@@ -53,7 +56,7 @@ function start(canvas: HTMLCanvasElement): () => void {
   viewer.onDraw = placeLabels;
   addEventListener("resize", resize);
   resize();
-  void openFirst();
+  void openFirst().then(() => handControl.resume(video));
   let before = performance.now(), running = true;
   const tick = (now: number) => {
     if (!running) return;

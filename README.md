@@ -110,3 +110,7 @@ cd starscream/vla
 1. Add a camera and a tiny imitation policy (“fly to the gate”) that publishes the same TrajectorySetpoint stream.
 2. AeroVLA (ECCV 2026) LoRA-finetunes OpenVLA-7B on TravelUAV. Task is language-guided UAV nav (“fly to the described landmark”). Training code + dataset are public. Eval is AirSim, not gazebo :(
 3. Cheapest way to learn a VLA loop: **LC-ACT**, a small custom policy on LIBERO (tabletop Franka, not the drone). Lab repo: [`gouthamk16/lc-act`](https://github.com/gouthamk16/lc-act), mounted here as the `vla/` submodule. Same policy slot as `HoverPolicy`, different body.
+
+## Grasp
+
+A viewer for robot models that you control with bare hands. It runs on its own, without the simulator. See [apps/grasp](apps/grasp/README.md).

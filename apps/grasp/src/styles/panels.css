@@ -107,6 +107,7 @@ progress::-moz-progress-bar { background: var(--accent); }
   .group .quiet:not(.file) span, .group small, .explode span { display: none; }
   .file .name { max-width: 12ch; }
   .dock > button, .tools button { padding: 0 10px; }
+  .picture-button { display: none; }
   .samples { grid-template-columns: 1fr; }
   .samples img { display: none; }
   .samples button { padding-top: 12px; }

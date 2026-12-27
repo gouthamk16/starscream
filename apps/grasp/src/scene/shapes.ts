@@ -6,7 +6,7 @@ import { UNCOLORED, type MeshLibrary } from "../formats/meshes";
 import type { Geometry, Rgba, Shape } from "../formats/model";
 import { toColor } from "../formats/xml";
 
-const DEFAULT: Rgba = [0.7, 0.72, 0.75, 1];
+const DEFAULT: Rgba = [0.6, 0.63, 0.67, 1];
 
 /** Makes three.js objects from shapes, reusing one material per colour. */
 export class ShapeFactory {
@@ -50,8 +50,10 @@ export class ShapeFactory {
     const known = this.converted.get(m);
     if (known) return known;
     const from = m as MeshPhongMaterial;
+    // Some exporters write "transparency 1" and mean solid. A part nobody can see helps nobody.
+    const solid = m.opacity < 0.01;
     const made = this.finish(m instanceof MeshStandardMaterial ? m.clone() : new MeshStandardMaterial({
-      name: m.name, color: from.color, map: from.map ?? null, vertexColors: m.vertexColors, transparent: m.transparent, opacity: m.opacity, roughness: 0.55, metalness: 0.1,
+      name: m.name, color: from.color, map: from.map ?? null, vertexColors: m.vertexColors, transparent: m.transparent && !solid, opacity: solid ? 1 : m.opacity, roughness: 0.55, metalness: 0.1,
     }));
     this.converted.set(m, made);
     return made;
@@ -61,7 +63,6 @@ export class ShapeFactory {
     m.side = DoubleSide;             // CAD exports often have faces turned inside out
     m.clippingPlanes = this.planes;
     m.clipShadows = true;
-    m.envMapIntensity = 0.75;
     return m;
   }
 

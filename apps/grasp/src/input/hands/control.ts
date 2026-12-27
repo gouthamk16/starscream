@@ -10,6 +10,8 @@ const NOBODY = 3500;        // ms without a hand before saying so
 const SLOW = 11;            // detections a second below which it feels sluggish
 const MOUSE_WINS = 900;     // ms after the mouse moves in which hands do not highlight
 
+const RESUME = "grasp-hands", RESUME_WITHIN = 120_000;
+
 const PROBLEMS: Record<string, string> = {
   NotAllowedError: "The camera is blocked. Allow it for this page in your browser's address bar, then try again.",
   NotFoundError: "No camera was found. Plug one in, or keep using the mouse.",
@@ -31,18 +33,26 @@ class HandControl {
 
   constructor() { addEventListener("pointermove", e => { if (e.pointerType === "mouse" && e.isTrusted) this.mouseMoved = performance.now(); }, true); }
 
-  async start(video: HTMLVideoElement): Promise<void> {
+  async start(video: HTMLVideoElement, resuming = false): Promise<void> {
     if (state.hands.value.kind !== "off") return;
     state.notice.value = null;
     state.hands.value = { kind: "starting", done: 0 };
+    if (!resuming) sessionStorage.setItem(RESUME, String(Date.now()));
     this.tracker ??= new HandTracker(video, r => this.read(r), e => this.stopped(e));
     try {
       await this.tracker.start(done => { state.hands.value = { kind: "starting", done }; });
       this.gestures.reach.sensitivity = state.sensitivity.value;
       this.lastSeen = performance.now();
       state.hands.value = { kind: "on" };
+      sessionStorage.removeItem(RESUME);
       if (state.stored("taught", "") !== "yes" && state.phase.value.kind === "ready") state.lesson.value = 0;
     } catch (error) { this.stop(); this.complain(error); }
+  }
+  /** Some hosts refuse the camera once, ask the person, and reload the page. This carries on from there, once. */
+  resume(video: HTMLVideoElement): void {
+    const asked = Number(sessionStorage.getItem(RESUME) ?? 0);
+    sessionStorage.removeItem(RESUME);
+    if (Date.now() - asked < RESUME_WITHIN) void this.start(video, true);
   }
   stop(): void {
     this.tracker?.stop();
